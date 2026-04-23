@@ -8,7 +8,7 @@ import IntroAnimation from './components/IntroAnimation';
 import 'leaflet/dist/leaflet.css';
 import { useLanguage } from './LanguageContext';
 
-const BACKEND_URL = 'http://localhost:5000';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 const routeCache = {};
 
 async function fetchRoadRoute(path) {
