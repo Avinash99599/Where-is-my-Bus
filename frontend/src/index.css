@@ -586,3 +586,48 @@ body { background: var(--bg); color: var(--text); overflow: hidden; }
 /* ─── ANIMATIONS ─────────────────────────────────────── */
 @keyframes pulseDot { 0% { transform: scale(0.9); opacity: 0.5; } 50% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(0.9); opacity: 0.5; } }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── MOBILE RESPONSIVENESS (MAX-WIDTH: 768px) ───────── */
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column-reverse; /* Map up top, sidebar on bottom */
+  }
+  .sidebar {
+    width: 100vw;
+    height: 50vh;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.08); /* shadow upwards */
+  }
+  .map-area {
+    width: 100vw;
+    height: 50vh;
+    flex: none; /* remove flex stretch to strictly bound to 50vh */
+  }
+  .map-info-banner {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 380px;
+    padding: 8px 12px;
+  }
+  .back-to-all-btn { left: 10px; top: 60px; }
+  .map-route-badge { top: 60px; }
+  .stops-panel {
+    bottom: auto;
+    top: 10px;
+    width: 95%;
+  }
+  .map-view-toggle {
+    bottom: 20px;
+    right: 15px;
+  }
+  .intro-bus-container {
+    transform: scale(0.8);
+    transform-origin: bottom center;
+  }
+  .brand-title {
+    font-size: 12.5px;
+  }
+}
